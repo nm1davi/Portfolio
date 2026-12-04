@@ -1,10 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Monograma ND: superficie pizarra, letras claras y subrayado azul birome -->
-  <rect width="64" height="64" rx="14" fill="#1a2430"/>
-  <rect x="0.5" y="0.5" width="63" height="63" rx="13.5" fill="none" stroke="#2c3847"/>
-  <g fill="#e6ebf1">
-    <path d="M10 15h5v25h-5zM25 15h5v25h-5zM10 15h5l15 25h-5z"/>
-    <path fill-rule="evenodd" d="M34 15h7a12.5 12.5 0 0 1 0 25h-7zM39 20v15h2a7.5 7.5 0 0 0 0-15z"/>
+  <rect width="64" height="64" rx="14" fill="#101114"/>
+  <rect x=".75" y=".75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#303238" stroke-width="1.5"/>
+  <g stroke="#6b6e76" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <path d="M14 19 L32 15 M14 19 L32 32 M14 45 L32 32 M14 45 L32 49 M32 15 L51 32 M32 32 L51 32 M32 49 L51 32"/>
   </g>
-  <rect x="10" y="46" width="43.5" height="3" fill="#8299ff"/>
+  <g fill="#101114" stroke="#f1f1f1" stroke-width="2.2">
+    <circle cx="14" cy="19" r="4"/><circle cx="14" cy="45" r="4"/>
+    <circle cx="32" cy="15" r="4"/><circle cx="32" cy="32" r="4"/><circle cx="32" cy="49" r="4"/>
+  </g>
+  <circle cx="51" cy="32" r="6.5" fill="#e86a33"/>
 </svg>

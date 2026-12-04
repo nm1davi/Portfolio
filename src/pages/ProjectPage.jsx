@@ -1,60 +1,23 @@
 import { Link, useParams } from "react-router-dom";
-import Ledger from "../components/Ledger";
-import Screen from "../components/Screen";
+import Concept from "../components/Concept";
+import Frame from "../components/Frame";
 import { findProject, projects } from "../data/projects";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import NotFound from "./NotFound";
 
 const ProjectLinks = ({ links, name }) => (
-  <div className="case__links">
+  <div className="actions">
     {links.demo && (
       <a href={links.demo} target="_blank" rel="noopener noreferrer" className="button">
-        Abrir la demo<span className="visually-hidden"> de {name}</span>
+        Abrir la aplicación<span className="visually-hidden"> {name} (se abre en una pestaña nueva)</span>
       </a>
     )}
     {links.code && (
       <a href={links.code} target="_blank" rel="noopener noreferrer" className="button button--quiet">
-        Ver el código
+        Ver el código<span className="visually-hidden"> (se abre en una pestaña nueva)</span>
       </a>
     )}
-    {links.repoPrivate && (
-      <p className="case__note">El código está en un repositorio privado del cliente.</p>
-    )}
   </div>
-);
-
-const Part = ({ part }) => (
-  <section className="case__part" aria-label={part.name}>
-    {part.name && <h2 className="case__part-title">{part.name}</h2>}
-    <div className="case__columns">
-      <div>
-        <h3>{part.challengeTitle ?? "El problema"}</h3>
-        <p>{part.challenge}</p>
-      </div>
-      {part.approach && (
-        <div>
-          <h3>Qué construí</h3>
-          <p>{part.approach}</p>
-        </div>
-      )}
-    </div>
-    {part.impact && (
-      <div className="case__impact">
-        <h3>Qué cambió</h3>
-        <Ledger rows={part.impact} />
-      </div>
-    )}
-    {part.outcomes && (
-      <div className="case__impact">
-        <h3>{part.outcomesTitle}</h3>
-        <ul className="case__outcomes">
-          {part.outcomes.map((o) => (
-            <li key={o}>{o}</li>
-          ))}
-        </ul>
-      </div>
-    )}
-  </section>
 );
 
 const ProjectPage = () => {
@@ -63,41 +26,59 @@ const ProjectPage = () => {
   useDocumentTitle(project?.name);
   if (!project) return <NotFound />;
 
-  const index = projects.indexOf(project);
-  const next = projects[(index + 1) % projects.length];
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const [cover, ...gallery] = project.images;
+  const shots = project.concept ? project.images : gallery;
 
   return (
     <article className="case wrap">
       <Link to="/#proyectos" className="back-link">Volver a proyectos</Link>
 
       <header className="case__head">
-        <p className="project__context">
-          {project.context}
-          <span className="project__platform">{project.platform}</span>
+        <p className="kind">
+          {project.kind} · {project.platform}
         </p>
-        <h1 className="case__title">{project.name}</h1>
+        <h1>{project.name}</h1>
         <p className="case__summary">{project.summary}</p>
-        <ul className="tags" aria-label="Tecnologías">
-          {project.stack.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
+        <Tags items={project.stack} />
         <ProjectLinks links={project.links} name={project.name} />
+        {project.links.repoPrivate && (
+          <p className="case__note">El código está en un repositorio privado.</p>
+        )}
       </header>
 
-      <figure className="case__cover">
-        <Screen image={cover} alt={`Captura principal de ${project.name}`} lazy={false} />
-      </figure>
+      <div className="case__cover">
+        {project.concept ? (
+          <Concept kind={project.concept} />
+        ) : (
+          <Frame image={cover} alt={`Captura principal de ${project.name}`} lazy={false} caption={cover.caption} />
+        )}
+      </div>
 
-      {project.parts.map((part, i) => (
-        <Part key={part.name ?? i} part={part} />
-      ))}
+      <div className="case__cols">
+        <section aria-labelledby="problema">
+          <h2 id="problema">Problema que resuelve</h2>
+          <p>{project.problem}</p>
+        </section>
+        <section aria-labelledby="funciones">
+          <h2 id="funciones">Qué incluye</h2>
+          <ul className="ticks">
+            {project.features.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
 
-      {gallery.length > 0 && (
-        <section className="case__gallery" aria-label="Más capturas">
-          {gallery.map((image, i) => (
-            <Screen key={image.src} image={image} alt={`Captura ${i + 2} de ${project.name}`} />
+      {shots.length > 0 && (
+        <section className="case__gallery" aria-label={project.concept ? "Capturas originales" : "Más capturas"}>
+          {shots.map((image, i) => (
+            <Frame
+              key={image.src}
+              image={image}
+              alt={`Captura ${project.concept ? i + 1 : i + 2} de ${project.name}`}
+              caption={image.caption}
+            />
           ))}
         </section>
       )}
@@ -109,5 +90,13 @@ const ProjectPage = () => {
     </article>
   );
 };
+
+const Tags = ({ items }) => (
+  <ul className="tags" aria-label="Tecnologías">
+    {items.map((t) => (
+      <li key={t}>{t}</li>
+    ))}
+  </ul>
+);
 
 export default ProjectPage;

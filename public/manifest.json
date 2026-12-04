@@ -1,14 +1,30 @@
 {
-  "short_name": "Nicolas Davi",
-  "name": "Nicolas Davi · Desarrollador full-stack",
+  "short_name": "Nicolás Davi",
+  "name": "Nicolás Davi · Desarrollo de software, automatización e IA",
   "icons": [
-    { "src": "favicon.svg", "type": "image/svg+xml", "sizes": "any" },
-    { "src": "favicon.ico", "type": "image/x-icon", "sizes": "64x64 48x48 32x32 16x16" },
-    { "src": "icon-192.png", "type": "image/png", "sizes": "192x192" },
-    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512" }
+    {
+      "src": "favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
+      "src": "favicon.ico",
+      "type": "image/x-icon",
+      "sizes": "64x64 48x48 32x32 16x16"
+    },
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#121a24",
-  "background_color": "#121a24"
+  "theme_color": "#101114",
+  "background_color": "#101114"
 }

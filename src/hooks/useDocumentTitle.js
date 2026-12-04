@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 
-const BASE = "Nicolas Davi · Desarrollador full-stack";
+const BASE = "Nicolás Davi · Desarrollo de software, automatización e IA";
 
 export function useDocumentTitle(title) {
   useEffect(() => {
-    document.title = title ? `${title} | Nicolas Davi` : BASE;
+    document.title = title ? `${title} | Nicolás Davi` : BASE;
   }, [title]);
 }
