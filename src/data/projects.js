@@ -110,7 +110,7 @@ export const projects = [
         caption: "Carga de productos y vista previa del documento. Datos de ejemplo.",
       },
     ],
-    links: { repoPrivate: true },
+    links: { demo: "https://cotizador-vert.vercel.app/login", repoPrivate: true },
   },
   {
     slug: "wallet",
