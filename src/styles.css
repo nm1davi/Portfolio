@@ -1,4 +1,10 @@
 /* ==========================================================================
+   Tipografía
+   Manrope (SIL OFL), variable 300–700, subconjunto latino en WOFF2 propio.
+   Toda la configuración tipográfica sale de estas variables y de la base.
+   ========================================================================== */
+/* La declaración @font-face vive en public/fonts/fonts.css (WOFF2 propio). */
+/* ==========================================================================
    Tokens
    Negro y grises con un único acento naranja intenso. Todo el color y la
    tipografía salen de estas variables.
@@ -16,15 +22,18 @@
   --accent-ink: #101114;
   --accent-soft: rgba(232, 106, 51, 0.14);
 
-  --font: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: var(--font); /* etiquetas técnicas: misma familia, sin monoespaciada */
+  --tracking-title: 0.01em;
+  --tracking-label: 0.02em;
+  --tracking-brand: 0.22em;
 
   --step--1: 0.875rem;
   --step-0: 1.0625rem;
   --step-1: 1.25rem;
   --step-2: 1.5rem;
   --step-3: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
-  --step-hero: clamp(2.4rem, 1.2rem + 4.2vw, 4.25rem);
+  --step-hero: clamp(2.2rem, 1.2rem + 3.6vw, 3.75rem);
 
   --gutter: clamp(18px, 4vw, 44px);
   --max: 76rem;
@@ -68,8 +77,8 @@ ul, ol {
 
 h1, h2, h3, h4 {
   line-height: 1.12;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: var(--tracking-title);
   text-wrap: balance;
 }
 
@@ -183,7 +192,8 @@ a {
   border: 1px solid var(--line);
   border-radius: 999px;
   font-family: var(--mono);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
+  letter-spacing: var(--tracking-label);
   color: var(--muted);
 }
 
@@ -229,8 +239,10 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-brand);
+  text-transform: uppercase;
   text-decoration: none;
 }
 .mark {
@@ -334,8 +346,8 @@ a {
 }
 .hero h1 {
   font-size: var(--step-hero);
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 .hero__lead {
   margin-top: 24px;
@@ -731,7 +743,7 @@ a {
 .contact h2 {
   max-width: 40rem;
   font-size: var(--step-hero);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
 }
 .contact > p:not(.contact__mail) {
   max-width: 36rem;
@@ -770,7 +782,7 @@ a {
 }
 .case__head h1 {
   font-size: var(--step-hero);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
 }
 .case__summary {
   font-size: var(--step-1);
@@ -828,7 +840,7 @@ a {
 }
 .case__next a {
   font-size: var(--step-2);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text);
   text-decoration: none;
 }
