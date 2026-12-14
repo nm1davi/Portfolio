@@ -592,7 +592,7 @@ export const projects = [
       }
     ],
     images: [],
-    links: { repoPrivate: true },
+    links: { code: "https://github.com/nm1davi/vitivinicola-digitalizacion-demo" },
   },
   {
     slug: "wallet",
