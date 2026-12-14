@@ -41,6 +41,12 @@ const ProjectPage = () => {
         <h1>{project.name}</h1>
         <p className="case__summary">{project.summary}</p>
         <Tags items={project.stack} />
+        {project.stackDemo && (
+          <>
+            <p className="case__stackdemo">Agregado en la versión de demostración</p>
+            <Tags items={project.stackDemo} label="Tecnologías de la versión de demostración" />
+          </>
+        )}
         <ProjectLinks links={project.links} name={project.name} />
         {project.links.repoPrivate && (
           <p className="case__note">El código está en un repositorio privado.</p>
@@ -96,6 +102,18 @@ const ProjectPage = () => {
         </section>
       )}
 
+      {project.gallerySections?.map((sec, n) => (
+        <section className="case__shots" key={sec.title} aria-labelledby={`galeria-${n}`}>
+          <h2 id={`galeria-${n}`}>{sec.title}</h2>
+          {sec.intro && <p className="case__intro">{sec.intro}</p>}
+          <div className="case__gallery case__gallery--sections">
+            {sec.images.map((image) => (
+              <Frame key={image.src} image={image} alt={image.alt} caption={image.caption} zoom />
+            ))}
+          </div>
+        </section>
+      ))}
+
       <nav className="case__next" aria-label="Siguiente proyecto">
         <span>Siguiente proyecto</span>
         <Link to={`/${next.slug}`}>{next.name}</Link>
@@ -104,8 +122,8 @@ const ProjectPage = () => {
   );
 };
 
-const Tags = ({ items }) => (
-  <ul className="tags" aria-label="Tecnologías">
+const Tags = ({ items, label = "Tecnologías" }) => (
+  <ul className="tags" aria-label={label}>
     {items.map((t) => (
       <li key={t}>{t}</li>
     ))}

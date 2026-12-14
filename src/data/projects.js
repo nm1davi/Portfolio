@@ -290,6 +290,311 @@ export const projects = [
     links: { code: "https://github.com/nm1davi/barber-management-v2" },
   },
   {
+    slug: "appVinitec",
+    name: "Digitalización de Procesos Vitivinícolas",
+    kind: "Digitalización industrial",
+    platform: "Sistema multiplataforma",
+    highlight: true,
+    problem:
+      "En el fraccionamiento de vino, el registro de operarios se hacía en planillas de papel, que después había que reunir, revisar y cargar.",
+    summary:
+      "Sistema integral de digitalización de procesos productivos para el sector vitivinícola. Combina una aplicación para tablets destinada a la carga de información por parte de los operarios con una aplicación administrativa de escritorio para la gestión, visualización y descarga de planillas de producción.",
+    how: [
+      "El operario inicia sesión en la tablet con la cuenta de su módulo.",
+      "Completa la planilla del servicio: producción, filtración, desinfección, controles, insumos, personal y horas.",
+      "Firman el responsable y, cuando corresponde, la bodega, con firma manuscrita en pantalla.",
+      "La planilla se guarda y queda disponible en el módulo que la cargó.",
+      "La administración la consulta por módulo, bodega o fecha y la descarga como documento.",
+    ],
+    note: "Las capturas corresponden a una versión de demostración modernizada, basada en el sistema original y con datos ficticios. La tablet se muestra como simulación web; la aplicación original es una app móvil nativa.",
+    features: [
+      "Digitalización de las planillas de producción diaria que antes se completaban en papel",
+      "Aplicación para tablets con carga de datos en campo: producción, filtración, desinfección, controles enológicos, insumos, personal y horas",
+      "Firma manuscrita en pantalla del responsable y conformidad de la bodega",
+      "Cuenta por módulo: cada planilla se guarda en el módulo que la cargó",
+      "Aplicación de escritorio con planillas agrupadas por cliente y ordenadas por fecha",
+      "Visualización de cada planilla y descarga como documento PDF",
+      "Documentación centralizada, historial y trazabilidad de la producción",
+      "Arquitectura multiplataforma: app para tablets y aplicación de escritorio sobre los mismos datos",
+    ],
+    stack: ["React Native", "Expo", "Firebase", "Node.js", "Express", "Handlebars", "Electron", "Puppeteer"],
+    stackDemo: ["React", "Vite", "Almacenamiento JSON local", "Playwright"],
+    cover: {
+      "src": "/img/appVinitec//portada.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Panel de administración de escritorio junto a la tablet de operario con el formulario de producción",
+      "caption": "Aplicación de administración de escritorio y tablet de operario (versión de demostración). Datos ficticios.",
+      "full": {
+        "src": "/img/appVinitec//portada-full.webp",
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    gallerySections: [
+      {
+        "title": "Aplicación de administración de escritorio",
+        "intro": "Panel con indicadores, módulos de producción, listado de planillas con búsqueda y filtros, detalle completo de cada planilla y descarga en documento.",
+        "images": [
+          {
+            "src": "/img/appVinitec/escritorio/panel.webp",
+            "width": 1600,
+            "height": 900,
+            "alt": "Panel con indicadores de planillas, botellas, módulos activos, gráfico diario y actividad reciente",
+            "caption": "Panel de administración: indicadores, producción por día, por módulo y por bodega. Datos ficticios.",
+            "full": {
+              "src": "/img/appVinitec/escritorio/panel-full.webp",
+              "width": 1920,
+              "height": 1080
+            }
+          },
+          {
+            "src": "/img/appVinitec/escritorio/modulos.webp",
+            "width": 1600,
+            "height": 900,
+            "alt": "Vista de los cinco módulos de producción con su estado y bodegas atendidas",
+            "caption": "Módulos de producción: unidad móvil, planillas, producción y última actividad. Datos ficticios.",
+            "full": {
+              "src": "/img/appVinitec/escritorio/modulos-full.webp",
+              "width": 1920,
+              "height": 1080
+            }
+          },
+          {
+            "src": "/img/appVinitec/escritorio/listado-planillas.webp",
+            "width": 1600,
+            "height": 900,
+            "alt": "Listado de planillas con fecha, módulo, bodega, varietales, botellas, horas y estado",
+            "caption": "Listado de planillas con estado y acciones para ver o descargar. Datos ficticios.",
+            "full": {
+              "src": "/img/appVinitec/escritorio/listado-planillas-full.webp",
+              "width": 1920,
+              "height": 1080
+            }
+          },
+          {
+            "src": "/img/appVinitec/escritorio/busqueda-filtros.webp",
+            "width": 1600,
+            "height": 900,
+            "alt": "Listado filtrado por módulo, estado y rango de fechas",
+            "caption": "Búsqueda y filtros por módulo, bodega, estado y fecha. Datos ficticios.",
+            "full": {
+              "src": "/img/appVinitec/escritorio/busqueda-filtros-full.webp",
+              "width": 1920,
+              "height": 1080
+            }
+          },
+          {
+            "src": "/img/appVinitec/escritorio/planilla-detalle.webp",
+            "width": 1600,
+            "height": 900,
+            "alt": "Detalle de una planilla con información general, producción y control diario",
+            "caption": "Detalle de planilla: información general, producción y control diario. Datos ficticios.",
+            "full": {
+              "src": "/img/appVinitec/escritorio/planilla-detalle-full.webp",
+              "width": 1920,
+              "height": 1080
+            }
+          },
+          {
+            "src": "/img/appVinitec/escritorio/planilla-desinfeccion.webp",
+            "width": 1600,
+            "height": 900,
+            "alt": "Detalle de una planilla con los procesos de desinfección y los controles enológicos",
+            "caption": "Desinfección por proceso y controles enológicos PCC1 y PCC2. Datos ficticios.",
+            "full": {
+              "src": "/img/appVinitec/escritorio/planilla-desinfeccion-full.webp",
+              "width": 1920,
+              "height": 1080
+            }
+          },
+          {
+            "src": "/img/appVinitec/escritorio/planilla-firmas.webp",
+            "width": 1600,
+            "height": 900,
+            "alt": "Detalle de una planilla con personal, horas, tiempos muertos y firmas",
+            "caption": "Personal, horas, tiempos muertos y firmas de la planilla. Datos ficticios.",
+            "full": {
+              "src": "/img/appVinitec/escritorio/planilla-firmas-full.webp",
+              "width": 1920,
+              "height": 1080
+            }
+          },
+          {
+            "src": "/img/appVinitec/escritorio/historial.webp",
+            "width": 1600,
+            "height": 900,
+            "alt": "Historial de producción por mes y por bodega con registro de sincronizaciones",
+            "caption": "Historial por mes y por bodega, con registro de sincronización de las tablets. Datos ficticios.",
+            "full": {
+              "src": "/img/appVinitec/escritorio/historial-full.webp",
+              "width": 1920,
+              "height": 1080
+            }
+          },
+          {
+            "src": "/img/appVinitec/escritorio/documento-descargable.webp",
+            "width": 1600,
+            "height": 900,
+            "alt": "Vista previa del documento descargable de una planilla",
+            "caption": "Documento de la planilla listo para descargar en PDF o imprimir. Datos ficticios.",
+            "full": {
+              "src": "/img/appVinitec/escritorio/documento-descargable-full.webp",
+              "width": 1920,
+              "height": 1080
+            }
+          }
+        ]
+      },
+      {
+        "title": "Aplicación para tablets de operario",
+        "intro": "Simulación web de la tablet: formularios pensados para el uso táctil, validación por paso, firma en pantalla y estado de sincronización.",
+        "images": [
+          {
+            "src": "/img/appVinitec/tablet/inicio.webp",
+            "width": 1600,
+            "height": 1027,
+            "alt": "Inicio de la tablet con acceso a nueva planilla, historial y sincronización",
+            "caption": "Inicio del operario: nueva planilla, historial y sincronización. Datos ficticios.",
+            "full": {
+              "src": "/img/appVinitec/tablet/inicio-full.webp",
+              "width": 2400,
+              "height": 1540
+            }
+          },
+          {
+            "src": "/img/appVinitec/tablet/seleccion-bodega.webp",
+            "width": 1600,
+            "height": 1027,
+            "alt": "Selección de la bodega para la que se realiza el servicio",
+            "caption": "Selección del cliente o bodega. Datos ficticios.",
+            "full": {
+              "src": "/img/appVinitec/tablet/seleccion-bodega-full.webp",
+              "width": 2400,
+              "height": 1540
+            }
+          },
+          {
+            "src": "/img/appVinitec/tablet/produccion.webp",
+            "width": 1600,
+            "height": 1027,
+            "alt": "Formulario de producción con servicio, varietal, tipo de botella y cantidades",
+            "caption": "Carga de producción con controles de cantidad grandes. Datos ficticios.",
+            "full": {
+              "src": "/img/appVinitec/tablet/produccion-full.webp",
+              "width": 2400,
+              "height": 1540
+            }
+          },
+          {
+            "src": "/img/appVinitec/tablet/desinfeccion.webp",
+            "width": 1600,
+            "height": 1027,
+            "alt": "Formulario de desinfección con horarios de inicio y fin por proceso",
+            "caption": "Desinfección: horario de inicio y finalizado de cada proceso. Datos ficticios.",
+            "full": {
+              "src": "/img/appVinitec/tablet/desinfeccion-full.webp",
+              "width": 2400,
+              "height": 1540
+            }
+          },
+          {
+            "src": "/img/appVinitec/tablet/firma.webp",
+            "width": 1600,
+            "height": 1027,
+            "alt": "Captura de firma manuscrita en pantalla con botones para borrar y confirmar",
+            "caption": "Firma manuscrita del responsable en pantalla. Datos ficticios.",
+            "full": {
+              "src": "/img/appVinitec/tablet/firma-full.webp",
+              "width": 2400,
+              "height": 1540
+            }
+          },
+          {
+            "src": "/img/appVinitec/tablet/confirmacion.webp",
+            "width": 1600,
+            "height": 1027,
+            "alt": "Pantalla de confirmación de planilla enviada",
+            "caption": "Confirmación del envío de la planilla. Datos ficticios.",
+            "full": {
+              "src": "/img/appVinitec/tablet/confirmacion-full.webp",
+              "width": 2400,
+              "height": 1540
+            }
+          },
+          {
+            "src": "/img/appVinitec/tablet/historial.webp",
+            "width": 1600,
+            "height": 1027,
+            "alt": "Historial de planillas del módulo con su estado",
+            "caption": "Historial de planillas del módulo. Datos ficticios.",
+            "full": {
+              "src": "/img/appVinitec/tablet/historial-full.webp",
+              "width": 2400,
+              "height": 1540
+            }
+          },
+          {
+            "src": "/img/appVinitec/tablet/produccion-vertical.webp",
+            "width": 1027,
+            "height": 1600,
+            "alt": "Formulario de producción en orientación vertical",
+            "caption": "La misma pantalla en orientación vertical (800 × 1280). Datos ficticios.",
+            "full": {
+              "src": "/img/appVinitec/tablet/produccion-vertical-full.webp",
+              "width": 1540,
+              "height": 2400
+            }
+          }
+        ]
+      },
+      {
+        "title": "Integración entre ambas aplicaciones",
+        "intro": "Lo que el operario carga y firma en la tablet queda disponible en la administración para consultarlo, descargarlo y seguir su historial.",
+        "images": [
+          {
+            "src": "/img/appVinitec/integracion/tablet-a-administracion.webp",
+            "width": 1600,
+            "height": 900,
+            "alt": "Planilla enviada desde la tablet que aparece primera en el listado de administración",
+            "caption": "De la tablet a la administración. Datos ficticios.",
+            "full": {
+              "src": "/img/appVinitec/integracion/tablet-a-administracion-full.webp",
+              "width": 1920,
+              "height": 1080
+            }
+          },
+          {
+            "src": "/img/appVinitec/integracion/firmas.webp",
+            "width": 1600,
+            "height": 900,
+            "alt": "Firma capturada en la tablet y visible en el detalle de la planilla",
+            "caption": "La firma capturada se conserva en la planilla. Datos ficticios.",
+            "full": {
+              "src": "/img/appVinitec/integracion/firmas-full.webp",
+              "width": 1920,
+              "height": 1080
+            }
+          },
+          {
+            "src": "/img/appVinitec/integracion/sincronizacion-historial.webp",
+            "width": 1600,
+            "height": 900,
+            "alt": "Estado de sincronización de la tablet junto al historial de administración",
+            "caption": "Sincronización y trazabilidad. Datos ficticios.",
+            "full": {
+              "src": "/img/appVinitec/integracion/sincronizacion-historial-full.webp",
+              "width": 1920,
+              "height": 1080
+            }
+          }
+        ]
+      }
+    ],
+    images: [],
+    links: { repoPrivate: true },
+  },
+  {
     slug: "wallet",
     name: "Plataforma de Gestión Financiera Personal",
     kind: "Tecnología financiera",
@@ -323,30 +628,6 @@ export const projects = [
       },
     ],
     links: { demo: "https://wallet-chi-black.vercel.app/" },
-  },
-  {
-    slug: "appVinitec",
-    name: "Digitalización de Procesos Vitivinícolas",
-    kind: "Digitalización industrial",
-    platform: "App móvil y aplicación de escritorio",
-    problem:
-      "En el fraccionamiento de vino, el registro de operarios se hacía en planillas de papel, que después había que reunir, revisar y cargar.",
-    summary:
-      "Digitalización de las planillas de operarios para una empresa vitivinícola: una app móvil para cargar datos y firmar, y una aplicación de escritorio para visualizar, descargar y administrar las planillas.",
-    features: [
-      "App móvil con carga de datos y firma digital",
-      "Aplicación de escritorio para ver, descargar y administrar planillas",
-      "Sincronización en tiempo real entre ambas aplicaciones",
-      "Diseño de maquetas, backend, frontend, pruebas e implementación",
-    ],
-    stack: ["React Native", "Electron", "Node.js", "Express", "Firebase"],
-    concept: "vinitec",
-    images: [
-      { src: "/img/appVinitec/pantallas/AppVinitec.png", width: 1356, height: 460 },
-      { src: "/img/appVinitec/pantallas/AppVinitec2.png", width: 1356, height: 460 },
-      { src: "/img/appVinitec/pantallas/AppVinitec1.png", width: 405, height: 604 },
-    ],
-    links: { repoPrivate: true },
   },
   {
     slug: "portfolio",

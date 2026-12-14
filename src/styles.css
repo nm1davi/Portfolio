@@ -1107,3 +1107,31 @@ a {
 .case__how .case__note {
   margin-top: 16px;
 }
+
+/* Galería por secciones (proyectos con varias aplicaciones) */
+.case__stackdemo {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.case__shots {
+  margin-top: clamp(48px, 7vw, 88px);
+}
+.case__shots + .case__shots {
+  margin-top: clamp(40px, 6vw, 72px);
+}
+.case__intro {
+  margin-top: 8px;
+  max-width: 62ch;
+  color: var(--muted);
+}
+.case__shots .case__gallery {
+  margin-top: 24px;
+}
+.case__gallery--sections {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  align-items: start;
+}
+.case__gallery--sections .frame--tall {
+  max-width: 460px;
+}
