@@ -27,8 +27,8 @@ const ProjectPage = () => {
   if (!project) return <NotFound />;
 
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
-  const [cover, ...gallery] = project.images;
-  const shots = project.concept ? project.images : gallery;
+  const cover = project.cover ?? project.images[0];
+  const shots = project.concept || project.cover ? project.images : project.images.slice(1);
 
   return (
     <article className="case wrap">
@@ -51,7 +51,7 @@ const ProjectPage = () => {
         {project.concept ? (
           <Concept kind={project.concept} />
         ) : (
-          <Frame image={cover} alt={`Captura principal de ${project.name}`} lazy={false} caption={cover.caption} />
+          <Frame image={cover} alt={cover.alt ?? `Captura principal de ${project.name}`} lazy={false} caption={cover.caption} zoom />
         )}
       </div>
 
@@ -70,14 +70,27 @@ const ProjectPage = () => {
         </section>
       </div>
 
+      {project.how && (
+        <section className="case__how" aria-labelledby="como">
+          <h2 id="como">Cómo funciona</h2>
+          <ol className="flow">
+            {project.how.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+          {project.note && <p className="case__note">{project.note}</p>}
+        </section>
+      )}
+
       {shots.length > 0 && (
-        <section className="case__gallery" aria-label={project.concept ? "Capturas originales" : "Más capturas"}>
+        <section className={`case__gallery${project.gallery === "mixed" ? " case__gallery--mixed" : ""}`} aria-label={project.concept ? "Capturas originales" : "Más capturas"}>
           {shots.map((image, i) => (
             <Frame
               key={image.src}
               image={image}
-              alt={`Captura ${project.concept ? i + 1 : i + 2} de ${project.name}`}
+              alt={image.alt ?? `Captura ${project.concept || project.cover ? i + 1 : i + 2} de ${project.name}`}
               caption={image.caption}
+              zoom
             />
           ))}
         </section>

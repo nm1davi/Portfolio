@@ -38,7 +38,7 @@ Criterios de contenido:
 
 ## Proyectos incluidos
 
-Ocho proyectos: gestión de catálogos y precios, gestión empresarial, cotizaciones, finanzas personales, digitalización de procesos vitivinícolas, gestión comercial y fidelización, catálogo de maquinaria y este portfolio.
+Ocho proyectos: gestión de catálogos y precios, gestión empresarial, cotizaciones, finanzas personales, digitalización de procesos vitivinícolas, gestión comercial y fidelización, un asistente de oportunidades laborales con IA y este portfolio.
 
 ## Estructura
 

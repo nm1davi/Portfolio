@@ -88,7 +88,7 @@ const Cover = ({ project, lazy = true }) =>
   project.concept ? (
     <Concept kind={project.concept} />
   ) : (
-    <Frame image={project.images[0]} alt={`Captura de ${project.name}`} lazy={lazy} />
+    <Frame image={project.cover ?? project.images[0]} alt={`Captura de ${project.name}`} lazy={lazy} />
   );
 
 const Tags = ({ items }) => (

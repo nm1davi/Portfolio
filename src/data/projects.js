@@ -6,12 +6,107 @@
 //  - features: funcionalidades concretas que existen en el proyecto
 //  - concept: si está definido, la portada usa una representación conceptual
 //    (diagrama SVG) en lugar de una captura real. Se rotula como tal.
-//  - images: capturas reales; la primera es la portada si no hay `concept`
+//  - images: capturas reales; la primera es la portada si no hay `concept` ni `cover`
+//  - cover: portada propia (cuando la primera captura no sirve de miniatura)
+//  - how / note: pasos de funcionamiento y aclaración (opcionales)
+//  - gallery: "mixed" muestra la galería en grilla; `full` en una imagen habilita ampliarla
 //  - highlight: aparece en la primera fila de la sección de proyectos
 //
 // Las capturas fueron anonimizadas: sin datos de clientes, contactos ni CUIT.
 
 export const projects = [
+  {
+    slug: "asistenteLaboral",
+    name: "Asistente Inteligente de Oportunidades Laborales",
+    kind: "Inteligencia artificial y automatización de procesos",
+    platform: "Automatización en servidor propio",
+    highlight: true,
+    problem:
+      "Quien busca trabajo recibe decenas de alertas de empleo por correo, con ofertas repetidas y muchas que no encajan por nivel, ubicación o modalidad. Revisarlas una por una contra el propio perfil lleva tiempo y no siempre se hace con el mismo criterio.",
+    summary:
+      "Sistema de automatización que lee las alertas de empleo recibidas por correo, las compara con el perfil profesional mediante inteligencia artificial y envía cada día un único informe con las oportunidades más compatibles.",
+    how: [
+      "Lee las alertas de empleo recibidas por correo y extrae cada oferta.",
+      "Elimina duplicados y descarta las que no cumplen las condiciones obligatorias, mediante reglas en código.",
+      "Analiza con IA solo las ofertas relevantes, en lotes y con salida estructurada.",
+      "Calcula un porcentaje de compatibilidad con pesos configurables y recomienda las que superan el umbral (80 % por defecto).",
+      "Envía un único informe diario por correo, legible en el celular.",
+    ],
+    note: "La decisión de postularse queda siempre en manos del usuario: el sistema no envía currículums ni contacta reclutadores.",
+    features: [
+      "Lectura y procesamiento automático de alertas de empleo por correo",
+      "Análisis semántico de las ofertas con inteligencia artificial",
+      "Porcentaje de compatibilidad calculado por código, con pesos y umbral configurables",
+      "Sin porcentaje cuando faltan datos: la oferta queda como relevancia preliminar",
+      "Preferencias laborales y criterios de evaluación editables desde una planilla",
+      "Prevención de duplicados contra el historial completo",
+      "Registro histórico de ofertas, informes y consumo",
+      "Informe HTML responsive con envío diario programado",
+      "Control del consumo de tokens y de los costos operativos",
+      "Avisos técnicos de errores dirigidos solo al administrador",
+    ],
+    stack: ["n8n", "Claude (API de Anthropic)", "JavaScript", "Python", "Gmail API", "Google Sheets API", "HTML y CSS", "Docker"],
+    gallery: "mixed",
+    cover: {
+      src: "/img/asistenteLaboral/procesamiento-ia.webp",
+      width: 1600,
+      height: 900,
+      alt: "Workflow de n8n: filtros por código y análisis con inteligencia artificial",
+      caption: "Procesamiento: filtros por código y análisis con IA solo para lo relevante.",
+      full: { src: "/img/asistenteLaboral/procesamiento-ia-full.webp", width: 3200, height: 1800 },
+    },
+    images: [
+      {
+        src: "/img/asistenteLaboral/arquitectura-workflow.webp",
+        width: 1600,
+        height: 183,
+        alt: "Arquitectura general del workflow de n8n, de la lectura de correos al registro final",
+        caption: "Arquitectura general del workflow, en seis etapas. Tocá para ampliarla.",
+        full: { src: "/img/asistenteLaboral/arquitectura-workflow-full.webp", width: 6000, height: 686 },
+      },
+      {
+        src: "/img/asistenteLaboral/informe-diario.webp",
+        width: 900,
+        height: 2095,
+        alt: "Informe diario de oportunidades laborales en pantalla de escritorio",
+        caption: "Informe diario con oportunidades recomendadas y para revisar. Datos ficticios.",
+        full: { src: "/img/asistenteLaboral/informe-diario-full.webp", width: 1800, height: 4191 },
+      },
+      {
+        src: "/img/asistenteLaboral/detalle-compatibilidad.webp",
+        width: 1200,
+        height: 1034,
+        alt: "Detalle de una oportunidad con su porcentaje de compatibilidad, coincidencias y pendientes",
+        caption: "Detalle de una oportunidad: compatibilidad, coincidencias y puntos a confirmar. Datos ficticios.",
+        full: { src: "/img/asistenteLaboral/detalle-compatibilidad-full.webp", width: 2000, height: 1723 },
+      },
+      {
+        src: "/img/asistenteLaboral/configuracion-parametros.webp",
+        width: 1400,
+        height: 896,
+        alt: "Planilla de configuración con umbral, pesos y límites del sistema",
+        caption: "Configuración centralizada de umbrales, pesos y límites. Datos ficticios.",
+        full: { src: "/img/asistenteLaboral/configuracion-parametros-full.webp", width: 3000, height: 1920 },
+      },
+      {
+        src: "/img/asistenteLaboral/informe-movil.webp",
+        width: 585,
+        height: 1266,
+        alt: "Informe diario visto en un teléfono móvil",
+        caption: "El mismo informe en el celular. Datos ficticios.",
+        full: { src: "/img/asistenteLaboral/informe-movil-full.webp", width: 1170, height: 2532 },
+      },
+      {
+        src: "/img/asistenteLaboral/registro-oportunidades.webp",
+        width: 1600,
+        height: 467,
+        alt: "Registro de oportunidades con su estado y motivo",
+        caption: "Seguimiento: cada oferta queda registrada con su estado y motivo. Datos ficticios.",
+        full: { src: "/img/asistenteLaboral/registro-oportunidades-full.webp", width: 3200, height: 933 },
+      },
+    ],
+    links: {},
+  },
   {
     slug: "appHerrajes",
     name: "Gestión de Catálogos y Precios",
@@ -113,6 +208,88 @@ export const projects = [
     links: { demo: "https://cotizador-vert.vercel.app/login", repoPrivate: true },
   },
   {
+    slug: "appBarberia",
+    name: "Gestión Comercial y Fidelización de Clientes",
+    kind: "Gestión comercial",
+    platform: "Web, también en celular",
+    highlight: true,
+    problem:
+      "Una barbería con varias sucursales necesita registrar su caja diaria y darle a sus clientes un programa de puntos, sin depender de registros en papel ni de cuentas manuales que generan discusiones en el mostrador.",
+    summary:
+      "Aplicación web para barberías: registro de ventas, libro diario, gestión de clientes, programa de fidelización con canje de premios y un panel administrativo. Esta es la versión de demostración, con datos ficticios, de un sistema que la barbería usa a diario.",
+    features: [
+      "Panel administrativo con ventas del día, evolución de 30 días y rendimiento por sucursal",
+      "Registro de ventas con búsqueda de cliente por DNI y puntos sumados automáticamente",
+      "Canje de premios con validación de saldo y confirmación en pantalla",
+      "Libro diario con filtros por fecha, sucursal y medio de pago, y exportación a CSV",
+      "Ficha de cada cliente con saldo, progreso e historial de movimientos",
+      "Roles diferenciados: administración, barbero y cliente",
+      "Portal del cliente pensado para el celular",
+      "Pruebas automatizadas de la lógica de negocio",
+    ],
+    stack: ["Node.js", "Express", "Handlebars", "JavaScript", "CSS"],
+    gallery: "mixed",
+    cover: {
+      src: "/img/appBarberia/panel-administrativo.webp",
+      width: 1600,
+      height: 1018,
+      alt: "Panel administrativo con indicadores de ventas, gráfico de evolución y actividad reciente",
+      caption: "Panel administrativo. Datos ficticios.",
+      full: { src: "/img/appBarberia/panel-administrativo-full.webp", width: 1920, height: 1221 },
+    },
+    images: [
+      {
+        src: "/img/appBarberia/registro-ventas.webp",
+        width: 1600,
+        height: 900,
+        alt: "Registro de una venta con resumen de precio y puntos",
+        caption: "Registro de venta: el cliente se busca por DNI y se ve el resumen antes de confirmar. Datos ficticios.",
+        full: { src: "/img/appBarberia/registro-ventas-full.webp", width: 1920, height: 1080 },
+      },
+      {
+        src: "/img/appBarberia/detalle-cliente.webp",
+        width: 1600,
+        height: 900,
+        alt: "Ficha de un cliente con saldo de puntos e historial",
+        caption: "Ficha de cliente: saldo, progreso hacia el próximo premio e historial. Datos ficticios.",
+        full: { src: "/img/appBarberia/detalle-cliente-full.webp", width: 1920, height: 1080 },
+      },
+      {
+        src: "/img/appBarberia/canje-recompensas.webp",
+        width: 1600,
+        height: 1045,
+        alt: "Canje de puntos con catálogo de premios",
+        caption: "Canje de premios con el saldo antes y después de la operación. Datos ficticios.",
+        full: { src: "/img/appBarberia/canje-recompensas-full.webp", width: 1920, height: 1254 },
+      },
+      {
+        src: "/img/appBarberia/libro-diario.webp",
+        width: 1600,
+        height: 1193,
+        alt: "Libro diario con resumen de caja y detalle de operaciones",
+        caption: "Libro diario con filtros, resumen de caja y detalle de operaciones. Datos ficticios.",
+        full: { src: "/img/appBarberia/libro-diario-full.webp", width: 1920, height: 1432 },
+      },
+      {
+        src: "/img/appBarberia/portal-cliente-movil.webp",
+        width: 585,
+        height: 1266,
+        alt: "Portal del cliente en el celular con saldo y progreso",
+        caption: "Portal del cliente en el celular. Datos ficticios.",
+        full: { src: "/img/appBarberia/portal-cliente-movil-full.webp", width: 780, height: 1688 },
+      },
+      {
+        src: "/img/appBarberia/premios-movil.webp",
+        width: 585,
+        height: 1266,
+        alt: "Premios del portal del cliente, con disponibilidad según el saldo",
+        caption: "Premios disponibles según el saldo del cliente. Datos ficticios.",
+        full: { src: "/img/appBarberia/premios-movil-full.webp", width: 780, height: 1688 },
+      },
+    ],
+    links: { code: "https://github.com/nm1davi/barber-management-v2" },
+  },
+  {
     slug: "wallet",
     name: "Plataforma de Gestión Financiera Personal",
     kind: "Tecnología financiera",
@@ -168,51 +345,6 @@ export const projects = [
       { src: "/img/appVinitec/pantallas/AppVinitec.png", width: 1356, height: 460 },
       { src: "/img/appVinitec/pantallas/AppVinitec2.png", width: 1356, height: 460 },
       { src: "/img/appVinitec/pantallas/AppVinitec1.png", width: 405, height: 604 },
-    ],
-    links: { repoPrivate: true },
-  },
-  {
-    slug: "appBarberia",
-    name: "Gestión Comercial y Fidelización de Clientes",
-    kind: "Gestión comercial",
-    platform: "Web",
-    problem:
-      "Una barbería con varias sucursales necesita registrar su caja diaria y darle a sus clientes un programa de puntos, sin depender de registros en papel.",
-    summary:
-      "Aplicación web para una barbería: libro diario de ventas, panel administrativo y programa de fidelización con puntos y canje de premios.",
-    features: [
-      "Acumulación automática de puntos por servicio y canje de premios",
-      "Libro diario de ventas",
-      "Panel administrativo con filtros por fecha",
-      "Reportes diarios automáticos para el dueño",
-    ],
-    stack: ["Node.js", "Express", "Handlebars", "Firebase", "JavaScript"],
-    concept: "barberia",
-    images: [
-      { src: "/img/appBarberia/pantallas/AppBarberia.png", width: 1356, height: 460 },
-      { src: "/img/appBarberia/pantallas/AppBarberia1.png", width: 1356, height: 460 },
-      { src: "/img/appBarberia/pantallas/AppBarberia2.png", width: 405, height: 519 },
-    ],
-    links: { demo: "https://god-is-good-c4rw.onrender.com/", repoPrivate: true },
-  },
-  {
-    slug: "consultorDePrecios",
-    name: "Catálogo Digital de Maquinaria",
-    kind: "Gestión comercial",
-    platform: "Web",
-    problem:
-      "Mostrar precio, características y disponibilidad de cada modelo de maquinaria en un lugar ordenado, en vez de listas sueltas.",
-    summary:
-      "Catálogo online de maquinaria con precio, ficha técnica e indicador de stock de cada modelo, pensado para el mostrador y para campañas de marketing.",
-    features: [
-      "Catálogo organizado por categorías",
-      "Precio, características e indicador de stock por máquina",
-      "Preparado para sumar carrito y pago online",
-    ],
-    stack: ["Next.js", "Firebase", "JavaScript", "CSS"],
-    images: [
-      { src: "/img/consultorDePrecios/pantallas/ConsultorDePrecios.png", width: 1356, height: 460 },
-      { src: "/img/consultorDePrecios/pantallas/ConsultorDePrecios2.png", width: 1356, height: 460 },
     ],
     links: { repoPrivate: true },
   },
