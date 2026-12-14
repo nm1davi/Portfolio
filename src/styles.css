@@ -343,6 +343,10 @@ a {
   font-size: 0.85rem;
   color: var(--accent);
   margin-bottom: 20px;
+  text-wrap: balance;
+}
+.hero__role-part {
+  white-space: nowrap;
 }
 .hero h1 {
   font-size: var(--step-hero);

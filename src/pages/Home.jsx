@@ -26,7 +26,10 @@ const Heading = ({ id, children, sub }) => (
 const Hero = () => (
   <section className="hero wrap" id="inicio" aria-labelledby="hero-title">
     <div className="hero__text">
-      <p className="hero__role">{profile.name} · Desarrollador full stack</p>
+      <p className="hero__role">
+        <span className="hero__role-part">{profile.name} ·</span> <span className="hero__role-part">Desarrollador Full Stack ·</span>{" "}
+        <span>Automatización e Inteligencia Artificial</span>
+      </p>
       <h1 id="hero-title">{hero.title}</h1>
       <p className="hero__lead">{hero.text}</p>
       <div className="actions">
