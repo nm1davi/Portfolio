@@ -12,6 +12,11 @@ const ProjectLinks = ({ links, name }) => (
         Abrir la aplicación<span className="visually-hidden"> {name} (se abre en una pestaña nueva)</span>
       </a>
     )}
+    {links.site && (
+      <a href={links.site} target="_blank" rel="noopener noreferrer" className="button">
+        Visitar el sitio<span className="visually-hidden"> {name} (se abre en una pestaña nueva)</span>
+      </a>
+    )}
     {links.code && (
       <a href={links.code} target="_blank" rel="noopener noreferrer" className="button button--quiet">
         Ver el código<span className="visually-hidden"> (se abre en una pestaña nueva)</span>

@@ -11,6 +11,7 @@
 //  - how / note: pasos de funcionamiento y aclaración (opcionales)
 //  - gallery: "mixed" muestra la galería en grilla; `full` en una imagen habilita ampliarla
 //  - highlight: aparece en la primera fila de la sección de proyectos
+//  - links: demo (aplicación), site (sitio web público), code (repositorio) y repoPrivate
 //
 // Las capturas fueron anonimizadas: sin datos de clientes, contactos ni CUIT.
 
@@ -142,6 +143,83 @@ export const projects = [
       },
     ],
     links: { repoPrivate: true },
+  },
+  {
+    slug: "webDh",
+    name: "DH — Plataforma Web Corporativa",
+    kind: "Desarrollo web corporativo",
+    platform: "Sitio web en producción",
+    highlight: true,
+    problem:
+      "DH Ferretería Industrial necesitaba un canal propio para presentar sus quince rubros y sus promociones, y para llevar cada consulta a los canales que ya usa: WhatsApp, el teléfono y la atención en el local.",
+    summary:
+      "Sitio web corporativo y comercial para DH Ferretería Industrial, una empresa de Luján de Cuyo (Mendoza), actualmente en producción. Presenta los rubros, las marcas y las promociones vigentes, y lleva cada consulta a WhatsApp, al teléfono o al local, con SEO local y una base preparada para sumar un catálogo.",
+    how: [
+      "Los datos comerciales (contacto, horarios, ofertas, rubros y marcas) viven en archivos de configuración: se actualizan sin tocar componentes.",
+      "Cada oferta tiene una fecha de inicio fija; la vigencia se calcula en hora de Mendoza y las vencidas se ocultan solas, sin volver a desplegar.",
+      "La página se genera de forma estática y se revalida cada hora para respetar esa vigencia.",
+      "Cada rubro abre WhatsApp con un mensaje ya redactado para ese rubro.",
+      "El dominio se define por variable de entorno: si falta, el sitio no se indexa, para que un entorno de prueba nunca llegue a los buscadores.",
+      "Se despliega con Docker y Coolify en un VPS de OVHcloud, con el dominio y el DNS gestionados en Cloudflare.",
+    ],
+    note: "Sitio en producción para una empresa real. El código pertenece al cliente y está en un repositorio privado.",
+    features: [
+      "Sección de ofertas con cuenta regresiva y vigencia calculada por fecha",
+      "Precio anterior y porcentaje de descuento solo cuando el precio habitual está confirmado",
+      "Quince rubros, cada uno con su consulta directa por WhatsApp",
+      "Carrusel de dieciocho marcas con pausa accesible por teclado",
+      "Galería del local con visor ampliado accesible",
+      "Reseñas de Google seleccionadas, en un carrusel con pausa, navegación por teclado y respeto por el movimiento reducido",
+      "Mapa, horarios, teléfono, correo y botón flotante de WhatsApp",
+      "SEO técnico local: metadatos, Open Graph, sitemap, robots y datos estructurados de comercio",
+      "Cabeceras de seguridad HTTP",
+      "Diseño mobile first, verificado de 360 a 1920 px",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Docker", "Coolify", "OVHcloud", "Cloudflare"],
+    gallery: "mixed",
+    cover: {
+      src: "/img/webDh/portada.webp",
+      width: 1600,
+      height: 900,
+      alt: "Inicio del sitio de DH Ferretería Industrial en escritorio, con la propuesta de valor y el comienzo de la sección de ofertas",
+      caption: "Inicio en escritorio: propuesta de valor, accesos a productos y contacto, y la sección de ofertas.",
+      full: { src: "/img/webDh/portada-full.webp", width: 1920, height: 1080 },
+    },
+    images: [
+      {
+        src: "/img/webDh/rubros.webp",
+        width: 1600,
+        height: 1622,
+        alt: "Grilla de quince rubros con imagen, descripción y acceso a la consulta",
+        caption: "Quince rubros: cada tarjeta abre WhatsApp con un mensaje ya redactado para ese rubro.",
+        full: { src: "/img/webDh/rubros-full.webp", width: 1920, height: 1947 },
+      },
+      {
+        src: "/img/webDh/inicio-movil.webp",
+        width: 585,
+        height: 1266,
+        alt: "Inicio del sitio en un teléfono, con menú desplegable y botón flotante de WhatsApp",
+        caption: "El inicio en el celular, con menú móvil y botón flotante de WhatsApp.",
+        full: { src: "/img/webDh/inicio-movil-full.webp", width: 780, height: 1688 },
+      },
+      {
+        src: "/img/webDh/marcas-nosotros.webp",
+        width: 1600,
+        height: 900,
+        alt: "Carrusel de marcas y comienzo de la sección institucional con fotos del local",
+        caption: "Carrusel de marcas y sección institucional con fotos del local.",
+        full: { src: "/img/webDh/marcas-nosotros-full.webp", width: 1920, height: 1080 },
+      },
+      {
+        src: "/img/webDh/ubicacion-contacto.webp",
+        width: 1600,
+        height: 900,
+        alt: "Sección de ubicación y contacto con dirección, teléfono, correo, horarios y mapa",
+        caption: "Ubicación y contacto: datos del local, horarios, accesos directos y mapa.",
+        full: { src: "/img/webDh/ubicacion-contacto-full.webp", width: 1920, height: 1080 },
+      },
+    ],
+    links: { site: "https://dhferreteriaindustrial.com.ar", repoPrivate: true },
   },
   {
     slug: "dbDh",
